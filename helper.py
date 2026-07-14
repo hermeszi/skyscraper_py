@@ -21,3 +21,15 @@ def count_visible_buildings(line):
             visible_count += 1
             max_height = height
     return visible_count
+
+def validate_clues(grid, top_clues, bottom_clues, left_clues, right_clues):
+    for i in range(config.N):
+        if count_visible_buildings(grid[i]) != left_clues[i]:
+            return False
+        if count_visible_buildings(grid[i][::-1]) != right_clues[i]:
+            return False
+        if count_visible_buildings([grid[j][i] for j in range(config.N)]) != top_clues[i]:
+            return False
+        if count_visible_buildings([grid[j][i] for j in range(config.N)][::-1]) != bottom_clues[i]:
+            return False
+    return True
